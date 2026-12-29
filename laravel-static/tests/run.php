@@ -92,7 +92,9 @@ $tests = [
         expect(count(only($got, 'TRANSLATION_MISSING_BROWSER')) >= 2, 'Missing browser export absent');
         expect(count(only($got, 'TRANSLATION_PLACEHOLDER_DRIFT')) >= 2, 'Missing locale or browser drift');
         $replacement = only($got, 'TRANSLATION_CALL_MISSING_REPLACEMENT');
-        expect(count($replacement) === 1 && $replacement[0]['path'] === 'resources/js/example.js', 'Wrong replacement finding');
+        expect(array_column($replacement, 'missing', 'path') === [
+            'app/Page.php' => ['person'], 'resources/js/example.js' => ['code'],
+        ], 'Wrong replacement findings');
         expect(count(only($got, 'TRANSLATION_DYNAMIC_CALL')) === 1, 'Dynamic JS call not identified');
         expect(count(only($got, 'TRANSLATION_DYNAMIC_CATALOGUE')) === 1, 'Dynamic PHP catalogue not identified');
         expect(count(only($got, 'TRANSLATION_NAMESPACED_KEY')) === 1, 'Vendor key should stay uncertain');
