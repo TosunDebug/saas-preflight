@@ -18,6 +18,17 @@ async function archive(root,name,manifest,extra) {
   for(const [name,content] of Object.entries(extra)) pack.entry({name:'package/'+name},content);
   pack.finalize(); await done; return path;
 }
+test('losing an entry declaration requires fallback review', async () => {
+  const dir=await fixture();
+  const next=await archive(dir,'next',{name:'sample'},{});
+  for (const key of ['main','module','types','typings']) {
+    const old=await archive(dir,key,{name:'sample',[key]:'dist/index.js'},{'dist/index.js':'ok'});
+    const report=await compareArchives(old,next);
+    assert.equal(report.status,'unknown');
+    assert.ok(report.findings.some(f=>f.location===key));
+  }
+});
+
 const manifest={name:'example',version:'1.0.0',exports:{'.':'./dist/index.js'},bin:{example:'bin/run.js'}};
 test('archive compares declared targets and protected CSS/chunks without executing contents', async () => {
   const dir=await fixture(), old=await archive(dir,'old',manifest,{'dist/index.js':'old','dist/chunk.js':'a','styles/x.css':'a','bin/run.js':'x'});
