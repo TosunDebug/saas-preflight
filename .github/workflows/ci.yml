@@ -1,0 +1,63 @@
+name: Preflight
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  cli:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s hooks/tests -v
+      - run: python3 hooks/hook_check.py hooks/example.json --sample hooks/sample.json
+      - run: php laravel-static/tests/run.php
+
+  node:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        dir: [package-release, pipeline]
+        node: [22, 24]
+    defaults:
+      run:
+        working-directory: ${{ matrix.dir }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+
+  integration:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        dir: [laravel-runtime, filament]
+    defaults:
+      run:
+        working-directory: ${{ matrix.dir }}
+    env:
+      COMPOSER_ROOT_VERSION: 0.1.0-alpha.1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
+        with:
+          php-version: '8.4'
+          extensions: dom, intl, mbstring, pdo_sqlite, sqlite3, zip
+          tools: composer:v2
+          coverage: none
+      - run: composer validate --no-interaction
+      - run: composer install --no-interaction --prefer-dist --no-plugins --no-scripts --no-progress
+      - run: composer test

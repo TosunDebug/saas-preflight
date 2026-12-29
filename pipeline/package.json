@@ -1,0 +1,12 @@
+{
+  "name": "@tosundebug/pipeline-preflight",
+  "version": "0.1.0-alpha.1",
+  "description": "Offline evidence-aware GitHub Actions and Compose configuration previews.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "bin": {"checks-preview": "./bin/checks-preview.js", "compose-env-sources": "./bin/compose-env-sources.js"},
+  "scripts": {"test":"node --test test/*.test.js"},
+  "files": ["bin", "src", "examples", "README.md", "README.tr.md", "LICENSE"],
+  "dependencies": {"minimatch":"11.0.30", "yaml":"2.9.1"}
+}

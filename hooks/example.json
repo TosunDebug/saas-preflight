@@ -1,0 +1,1 @@
+{"hosts":["claude","codex"],"event":"PostToolUse","required":["tool_name","tool_input","tool_use_id","tool_response"]}

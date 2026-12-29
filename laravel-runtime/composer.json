@@ -1,0 +1,15 @@
+{
+  "name": "tosundebug/saas-preflight-laravel-runtime",
+  "version": "0.1.0-alpha.1",
+  "description": "Laravel tenant, queue pulse and schedule preflight diagnostics",
+  "type": "library",
+  "license": "MIT",
+  "require": {"php": "^8.3", "ext-pdo": "*", "illuminate/queue": "^12.0 || ^13.0", "illuminate/database": "^12.0 || ^13.0", "illuminate/console": "^12.0 || ^13.0", "illuminate/support": "^12.0 || ^13.0", "dragonmantank/cron-expression": "^3.4"},
+  "require-dev": {"ext-pdo_sqlite": "*", "laravel/framework": "^12.0 || ^13.0"},
+  "autoload": {"psr-4": {"TosunDebug\\SaasPreflight\\": "src/"}},
+  "extra": {"laravel": {"providers": ["TosunDebug\\SaasPreflight\\ServiceProvider"]}},
+  "bin": ["bin/saas-preflight"],
+  "archive": {"exclude": ["/vendor", "/tests", "/composer.lock"]},
+  "config": {"allow-plugins": false, "sort-packages": true},
+  "scripts": {"test": "@php tests/run.php"}
+}

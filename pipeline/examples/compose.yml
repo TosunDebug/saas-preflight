@@ -1,0 +1,7 @@
+services:
+  web:
+    image: "example.invalid/app:${IMAGE_TAG:-dev}"
+    environment:
+      REGION: "${REGION}"
+    env_file:
+      - runtime.env

@@ -1,0 +1,1 @@
+{"name":"synthetic-consumer","lockfileVersion":3,"packages":{"":{"dependencies":{"synthetic-runner":"1.0.0"}},"node_modules/synthetic-runner":{"version":"1.0.0","optionalDependencies":{"synthetic-darwin-arm64":"1.0.0"}},"node_modules/synthetic-darwin-arm64":{"version":"1.0.0","optional":true,"os":["darwin"],"cpu":["arm64"]}}}
