@@ -1,2 +1,2 @@
 <?php
-return ['welcome' => 'Welcome :name.', 'profile' => 'Welcome :firstName.'];
+return ['welcome' => 'Welcome :NAME.', 'profile' => 'Welcome :firstName.'];
