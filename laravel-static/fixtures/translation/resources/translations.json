@@ -1,0 +1,4 @@
+{
+  "en": {"messages": {"welcome": "Hi :name.", "nested": {"label": "Ref :project."}}},
+  "tr": {"messages.welcome": "Selam :person.", "messages.nested.label": "Ref :code."}
+}

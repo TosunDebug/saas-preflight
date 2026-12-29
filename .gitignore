@@ -1,0 +1,9 @@
+node_modules/
+vendor/
+__pycache__/
+*.pyc
+*.tgz
+*.zip
+.phpunit.cache/
+.env
+.env.*

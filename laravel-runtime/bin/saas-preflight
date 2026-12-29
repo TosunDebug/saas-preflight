@@ -1,0 +1,24 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+
+$autoload = is_file(__DIR__.'/../vendor/autoload.php') ? __DIR__.'/../vendor/autoload.php' : __DIR__.'/../../../autoload.php';
+require $autoload;
+use TosunDebug\SaasPreflight\PulseMonitor;
+use TosunDebug\SaasPreflight\SchedulePreview;
+
+try {
+    if ($argc !== 3 || !in_array($argv[1], ['schedule', 'pulse-assess'], true)) {
+        fwrite(STDERR, "Usage: saas-preflight schedule|pulse-assess input.json\n"); exit(2);
+    }
+    $raw = @file_get_contents($argv[2], false, null, 0, 65537);
+    if ($raw === false || strlen($raw) > 65536) throw new InvalidArgumentException('INVALID_INPUT');
+    $data = json_decode($raw, true, 32, JSON_THROW_ON_ERROR);
+    if (!is_array($data)) throw new InvalidArgumentException('INVALID_INPUT');
+    $result = $argv[1] === 'schedule'
+        ? SchedulePreview::compare($data['cron'], $data['times'], $data['timezone'], $data['from'], $data['to'])
+        : PulseMonitor::assess($data['row'] ?? null, $data['now_ms'], $data['scheduler_max_ms'], $data['worker_max_ms']);
+    fwrite(STDOUT, json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)."\n");
+} catch (Throwable) {
+    fwrite(STDERR, "saas-preflight: INVALID_INPUT\n"); exit(2);
+}
