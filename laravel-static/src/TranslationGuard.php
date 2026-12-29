@@ -73,7 +73,10 @@ function translationGuard(string $root, string $base, string $locale, string $br
                 }
             }
         }
-        $expected = placeholders($line['text']);
+        $expected = array_unique(array_merge(
+            placeholders($line['text']),
+            placeholders($otherCatalogue['entries'][$key]['text'] ?? '')
+        ));
         if ($expected === []) {
             continue;
         }
