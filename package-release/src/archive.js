@@ -102,7 +102,8 @@ export async function compareArchives(baseFile, candidateFile, patterns = []) {
   const oldTargets = targets(base.manifest), newTargets = targets(next.manifest);
   findings.push(...oldTargets.unknown,...newTargets.unknown);
   for (const prior of oldTargets.found) {
-    if (prior.location.startsWith('exports.') && !newTargets.found.some(item => item.location === prior.location)) {
+    const entry = ['main','module','types','typings'].includes(prior.location);
+    if ((entry || prior.location.startsWith('exports.')) && !newTargets.found.some(item => item.location === prior.location)) {
       findings.push({code:'DECLARED_TARGET_LOCATION_CHANGED',location:prior.location});
     }
   }
