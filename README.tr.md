@@ -40,3 +40,7 @@ Her komutu ilgili klasörde çalıştırın. CLI ve entegrasyon testleri için s
 - `laravel-runtime`, `filament` · PHP 8.4 + SQLite · `composer install --no-plugins --no-scripts` → `composer test`
 
 Bu alfa sürüm kaynak olarak dağıtılır. Çalışan uygulamaya entegrasyon için modül belgelerini inceleyin. Kuyruk deneyleri iş ve veritabanı kaydı oluşturabilir. Yalıtılmış test ortamı kullanın. Statik kontrollerin kapsamı sınırlıdır. Belirsiz sonuçları elle inceleyin.
+
+## Ücretli tamamlayıcı
+
+[Release Compare](https://tools.webboss.com.tr/tr/tools/release-compare) bu projeden ayrı, ücretli bir üründür. Laravel yayınından önce ortam farklarını bul: eksik .env anahtarı, açık debug, kuyruk, bekleyen migration ve zamanlanmış görev. Satış henüz açılmadı. Bu depo ücretsiz ve MIT lisanslı kalır.

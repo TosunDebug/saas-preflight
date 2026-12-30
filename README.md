@@ -40,3 +40,7 @@ Run each command in its directory. Use synthetic inputs for the CLI and integrat
 - `laravel-runtime`, `filament` · PHP 8.4 + SQLite · `composer install --no-plugins --no-scripts` → `composer test`
 
 This alpha is distributed as source. Read the module guides before integrating into an app. Queue experiments can create jobs and database records. Use an isolated test environment. Static checks cover a limited subset. Investigate unknown results manually.
+
+## Paid companion
+
+[Release Compare](https://tools.webboss.com.tr/tools/release-compare) is a separate paid product. Find what differs between local, staging and production before a Laravel release: missing .env keys, debug mode, queues, migrations and schedules. Sales are not open yet. This repository stays free under the MIT license.
